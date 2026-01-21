@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sua lista de compras inteligente, organizada e completa."
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <title>Minha Lista Smart</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <header>
+        <div class="header-top">
+          <div>
+            <h1>Minha Lista</h1>
+            <p class="subtitle">Planeje, economize e compartilhe.</p>
+          </div>
+          <div class="header-actions">
+            <button
+              id="whatsappBtn"
+              class="icon-btn whatsapp"
+              aria-label="Enviar no WhatsApp"
+            >
+              <i class="ph ph-whatsapp-logo"></i>
+            </button>
+            <button
+              id="themeToggle"
+              class="icon-btn"
+              aria-label="Alterar tema"
+              style="display: none"
+            >
+              <i class="ph ph-moon"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Input Area Expanded -->
+        <div class="input-card">
+          <div class="input-main-row">
+            <input
+              type="text"
+              id="itemInput"
+              placeholder="Ex: 2 Leites R$ 5,00"
+              autofocus
+              list="commonItems"
+              aria-label="Nome do produto"
+            />
+            <button id="micBtn" class="icon-btn mic" aria-label="Usar voz">
+              <i class="ph ph-microphone"></i>
+            </button>
+          </div>
+
+          <div class="input-details-row">
+            <select id="unitInput" aria-label="Unidade" style="max-width: 80px">
+              <option value="un">Un</option>
+              <option value="kg">Kg</option>
+              <option value="l">L</option>
+              <option value="g">g</option>
+            </select>
+
+            <select id="categoryInput" aria-label="Categoria">
+              <option value="outros">📦 Outros</option>
+              <option value="hortifruti">🍎 Hortifruti</option>
+              <option value="padaria">🥖 Padaria</option>
+              <option value="carnes">🥩 Carnes</option>
+              <option value="frios">🧀 Frios</option>
+              <option value="bebidas">🥤 Bebidas</option>
+              <option value="limpeza">🧹 Limpeza</option>
+              <option value="higiene">🧴 Higiene</option>
+            </select>
+
+            <button id="addButton" aria-label="Adicionar Item">
+              <i class="ph ph-plus"></i> Adicionar
+            </button>
+          </div>
+        </div>
+
+        <!-- Autocomplete Data -->
+        <datalist id="commonItems">
+          <option value="Arroz"></option>
+          <option value="Feijão"></option>
+          <option value="Leite"></option>
+          <option value="Pão"></option>
+          <option value="Ovos"></option>
+          <option value="Café"></option>
+          <option value="Açúcar"></option>
+          <option value="Óleo"></option>
+          <option value="Macarrão"></option>
+          <option value="Banana"></option>
+          <option value="Tomate"></option>
+          <option value="Cebola"></option>
+          <option value="Batata"></option>
+          <option value="Papel Higiênico"></option>
+          <option value="Sabão em pó"></option>
+          <option value="Detergente"></option>
+        </datalist>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="active">Pendentes</button>
+          <button class="filter-btn" data-filter="completed">Comprados</button>
+        </div>
+
+        <!-- List Container -->
+        <div id="listContainer" class="list-wrapper">
+          <!-- Items injected here by JS -->
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <i class="ph ph-shopping-basket"></i>
+          <p>Lista vazia.</p>
+          <p class="hint">Dica: Tente "Adicionar 2 Leites" no microfone!</p>
+        </div>
+      </main>
+
+      <footer>
+        <div class="summary-card">
+          <div class="summary-info">
+            <span class="label">Total Estimado</span>
+            <span id="totalPrice" class="value">R$ 0,00</span>
+          </div>
+          <div style="font-size: 0.7em; color: #444; margin-top: 5px;">v3.1</div>
+          <div class="summary-actions">
+            <span id="itemsCount">0 itens</span>
+            <button id="clearAll" class="text-btn">Limpar</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then((reg) => console.log("SW registrado!", reg))
+            .catch((err) => console.log("SW falhou:", err));
+        });
+      }
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
